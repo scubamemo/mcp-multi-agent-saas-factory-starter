@@ -1,0 +1,145 @@
+{
+  "schema": "agentic.factory.WorkOrderState.v4",
+  "work_order_id": "WO-0001",
+  "module": "TBD",
+  "task_type": "docs-only",
+  "status": "PLANNED",
+  "last_updated_by": "pm",
+  "validation_errors": [],
+  "owner": "pm",
+  "next_agent": "pm",
+  "allowed_transitions": {
+    "PLANNED": [
+      "IN_PROGRESS"
+    ],
+    "IN_PROGRESS": [
+      "VALIDATION_REQUIRED",
+      "FAILED"
+    ],
+    "VALIDATION_REQUIRED": [
+      "QA_PENDING",
+      "FAILED"
+    ],
+    "QA_PENDING": [
+      "APPROVED",
+      "COMPLETED",
+      "FAILED"
+    ],
+    "APPROVED": [
+      "COMPLETED",
+      "FAILED"
+    ],
+    "FAILED": [
+      "IN_PROGRESS"
+    ],
+    "COMPLETED": []
+  },
+  "requested_transition": {
+    "from": "PLANNED",
+    "to": "IN_PROGRESS",
+    "requested_by": "pm",
+    "reason": "Initial template state; fill project details before implementation."
+  },
+  "quality_gates": {
+    "factory_check_passed": false,
+    "dependency_check_passed": false,
+    "contract_artifacts_valid": false,
+    "dto_check_passed": false,
+    "template_cache_valid": false,
+    "test_matrix_criteria_met": false,
+    "qa_passed": false,
+    "review_passed": false,
+    "spec_kit_contracts_valid": false,
+    "security_scan_passed": false,
+    "trace_logged": false
+  },
+  "artifacts": {
+    "api_contract": "project/modules/TBD/api.contract.md",
+    "ui_contract": "project/modules/TBD/ui.contract.md",
+    "dto": "project/modules/TBD/dto.md",
+    "data_model": "project/modules/TBD/data-model.md",
+    "test_matrix": "project/modules/TBD/test-matrix.md",
+    "handoff": "project/modules/TBD/handoff.md"
+  },
+  "mcp": {
+    "source_of_truth": "project/work-orders/state.json",
+    "structured_handoffs_required": true,
+    "active_work_order_md_is_mirror": true,
+    "lazy_context_required": true
+  },
+  "notes": [
+    "state.json is the only workflow source of truth.",
+    "active-work-order.md is a human-readable mirror only.",
+    "Agents must use history-summary.json for historical context instead of reading completed work-order markdown or old handoff logs.",
+    "Agents must write only their assigned agent_payloads key when reporting phase deltas.",
+    "HITL gate: if approval_required=true, execution pauses until a human sets status=APPROVED or clears approval_required with an approval note."
+  ],
+  "history_summary": "project/work-orders/history-summary.json",
+  "template_cache": "project/work-orders/template-structure-cache.json",
+  "delta_policy": {
+    "delta_only_writing": true,
+    "forbid_full_markdown_rewrites": true,
+    "role_payload_keys": {
+      "pm": "pm_status",
+      "architect": "architect_status",
+      "data-engineer": "data_status",
+      "backend-developer": "backend_status",
+      "frontend-developer": "ui_status",
+      "qa": "qa_status",
+      "code-reviewer": "review_status",
+      "designer": "ui_status"
+    }
+  },
+  "agent_payloads": {
+    "pm_status": {
+      "status": "pending",
+      "summary": "Initial template planning payload. Replace with a delta only when PM changes scope.",
+      "updated_by": "system",
+      "changed_artifacts": []
+    },
+    "architect_status": {
+      "status": "pending",
+      "summary": "No architecture delta yet.",
+      "updated_by": "system",
+      "changed_artifacts": []
+    },
+    "data_status": {
+      "status": "pending",
+      "summary": "No data-model delta yet.",
+      "updated_by": "system",
+      "changed_artifacts": []
+    },
+    "backend_status": {
+      "status": "pending",
+      "summary": "No backend delta yet.",
+      "updated_by": "system",
+      "changed_artifacts": []
+    },
+    "ui_status": {
+      "status": "pending",
+      "summary": "No UI delta yet.",
+      "updated_by": "system",
+      "changed_artifacts": []
+    },
+    "qa_status": {
+      "status": "pending",
+      "summary": "No QA delta yet.",
+      "updated_by": "system",
+      "changed_artifacts": []
+    },
+    "review_status": {
+      "status": "pending",
+      "summary": "No review delta yet.",
+      "updated_by": "system",
+      "changed_artifacts": []
+    }
+  },
+  "approval_required": false,
+  "approved_by": null,
+  "approval_notes": [],
+  "observability": {
+    "trace_dir": "project/work-orders/traces",
+    "trace_required_before_completion": true,
+    "trace_format": "agentic.factory.DecisionTrace.v1"
+  }
+}

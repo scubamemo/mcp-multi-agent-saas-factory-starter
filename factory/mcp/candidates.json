@@ -1,0 +1,53 @@
+{
+  "version": "1.0.0",
+  "policy": "sandbox-first",
+  "candidates": [
+    {
+      "id": "modelcontextprotocol-servers-reference",
+      "name": "ModelContextProtocol Servers Reference Implementations",
+      "source": "modelcontextprotocol/servers",
+      "provider": "Model Context Protocol",
+      "category": "reference-implementations",
+      "status": "reference-only",
+      "risk": "high",
+      "allowed_in_production": false,
+      "sandbox_only": true,
+      "security_review_required": true,
+      "reason": "Reference implementations are useful for MCP design patterns and local evaluation, but must not be promoted to production without explicit risk review, sandboxing, and allowlist approval.",
+      "evaluation_required": [
+        "source_inspection",
+        "secret_scope_review",
+        "allowed_actions_definition",
+        "sandbox_execution",
+        "threat_model",
+        "human_approval"
+      ]
+    },
+    {
+      "id": "filesystem-reference-candidate",
+      "name": "Filesystem MCP Candidate",
+      "source": "modelcontextprotocol/servers/filesystem",
+      "provider": "Model Context Protocol",
+      "category": "local-files",
+      "status": "candidate",
+      "risk": "high",
+      "allowed_in_production": false,
+      "sandbox_only": true,
+      "security_review_required": true,
+      "reason": "Filesystem access must be path-scoped and never granted repo-wide or home-directory access by default."
+    },
+    {
+      "id": "git-reference-candidate",
+      "name": "Git MCP Candidate",
+      "source": "modelcontextprotocol/servers/git",
+      "provider": "Model Context Protocol",
+      "category": "source-control-reference",
+      "status": "candidate",
+      "risk": "high",
+      "allowed_in_production": false,
+      "sandbox_only": true,
+      "security_review_required": true,
+      "reason": "Git tools are powerful and must be read-only unless explicitly approved."
+    }
+  ]
+}

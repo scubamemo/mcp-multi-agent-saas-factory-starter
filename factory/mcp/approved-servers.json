@@ -1,0 +1,72 @@
+{
+  "version": "1.0.0",
+  "policy": "allowlist-only",
+  "last_reviewed": "2026-06-21",
+  "servers": [
+    {
+      "id": "github-official",
+      "name": "GitHub Official MCP Server",
+      "source": "github/github-mcp-server",
+      "provider": "GitHub",
+      "category": "source-control",
+      "risk": "high",
+      "status": "approved-with-restrictions",
+      "allowed_agents": [
+        "pm",
+        "architect",
+        "qa",
+        "code-reviewer",
+        "devops-release",
+        "data-engineer"
+      ],
+      "restricted_agents": {
+        "backend-developer": [
+          "read_own_pull_request_diff"
+        ],
+        "frontend-developer": [
+          "read_own_pull_request_diff"
+        ]
+      },
+      "default_allowed_actions": [
+        "read_repository_metadata",
+        "read_issues",
+        "read_pull_requests",
+        "read_pull_request_diff",
+        "read_check_status",
+        "read_workflow_status"
+      ],
+      "human_approval_required_actions": [
+        "create_issue",
+        "comment_on_pull_request",
+        "create_branch",
+        "update_pull_request_metadata",
+        "trigger_workflow",
+        "create_release"
+      ],
+      "forbidden_actions": [
+        "merge_pull_request",
+        "force_push",
+        "delete_branch",
+        "modify_repository_secrets",
+        "modify_branch_protection",
+        "change_repository_settings",
+        "bypass_required_checks"
+      ],
+      "token_policy": {
+        "minimum_scopes_only": true,
+        "prefer_fine_grained_pat": true,
+        "no_admin_scope": true,
+        "no_secret_write_scope": true,
+        "no_repo_settings_write_scope": true,
+        "rotate_on_role_change": true
+      },
+      "trace_required": true,
+      "notes": [
+        "Use as the primary GitHub MCP integration for PR, issue, diff and check context.",
+        "Default mode is read-only.",
+        "Write-like actions require human approval and trace logging.",
+        "Never use this server to bypass QA, reviewer or branch-protection gates."
+      ]
+    }
+  ]
+}

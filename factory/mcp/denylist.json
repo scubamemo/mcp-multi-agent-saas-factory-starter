@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "policy": "denylist-overrides-allowlist",
+  "servers": [
+    {
+      "id": "unknown-mcp-server",
+      "reason": "Any MCP server not present in factory/mcp/approved-servers.json is denied by default."
+    },
+    {
+      "id": "unreviewed-npx-or-uvx-server",
+      "reason": "Agents may not run arbitrary npx/uvx MCP servers without candidate evaluation and allowlist approval."
+    },
+    {
+      "id": "secret-writing-server",
+      "reason": "MCP tools that can write repository secrets or cloud secrets are forbidden unless promoted through a separate human security review."
+    },
+    {
+      "id": "production-database-write-server",
+      "reason": "Production database write access is forbidden for autonomous agents."
+    }
+  ]
+}
